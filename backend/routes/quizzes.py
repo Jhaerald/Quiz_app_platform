@@ -1,8 +1,8 @@
 from fastapi import APIRouter, Depends, HTTPException, status
 from sqlalchemy.orm import Session
 
-from ..database import get_db
-from .. import models, schemas
+from database import get_db
+import models, schemas
 
 router = APIRouter(prefix="/api/quizzes", tags=["Quizzes"])
 

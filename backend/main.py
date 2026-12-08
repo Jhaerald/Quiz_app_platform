@@ -2,8 +2,11 @@ from pathlib import Path
 from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
 from fastapi.staticfiles import StaticFiles
+from database import Base, engine
 
-from .routes import auth, quizzes, questions, attempts
+from routes import auth, quizzes, questions, attempts
+
+Base.metadata.create_all(bind=engine)
 
 app = FastAPI(
     title="Online Quiz and Assessment Platform",
