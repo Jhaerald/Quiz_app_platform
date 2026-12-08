@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Create, take and review online quizzes.">
+  <title>Quizly — Quiz & Assessment</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar">
+      <a class="brand" href="#home" aria-label="Quizly home"><span class="brand-mark">Q</span><span>quizly<span class="brand-dot">.</span></span></a>
+      <p class="nav-label">WORKSPACE</p>
+      <nav class="main-nav" aria-label="Main navigation">
+        <button class="nav-item active" data-view="home"><span class="nav-icon">⌂</span> Overview</button>
+        <button class="nav-item" data-view="browse"><span class="nav-icon">▤</span> Explore quizzes</button>
+        <button class="nav-item" data-view="create"><span class="nav-icon">＋</span> Create a quiz</button>
+        <button class="nav-item" data-view="history"><span class="nav-icon">◷</span> My results</button>
+      </nav>
+      <div class="sidebar-bottom">
+        <div class="sidebar-note"><span class="note-icon">✦</span><strong>Learn by doing</strong><p>Build a quiz, challenge yourself, and track your progress.</p></div>
+        <button class="nav-item" id="accountNav"><span class="nav-icon">◎</span> <span id="accountNavText">Sign in</span></button>
+      </div>
+    </aside>
+
+    <main class="main-area">
+      <header class="topbar">
+        <div class="breadcrumb"><span>Workspace</span><span class="crumb-sep">/</span><strong id="pageCrumb">Overview</strong></div>
+        <div class="top-actions"><span class="status-dot"></span><span class="api-status" id="apiStatus">Connecting to API</span><div class="avatar" id="userAvatar">G</div><span class="user-short" id="userShort">Guest</span></div>
+      </header>
+
+      <div class="content-wrap">
+        <div id="notice" class="notice" role="status" aria-live="polite"></div>
+
+        <section class="view active" id="view-home">
+          <div class="welcome-row"><div><p class="eyebrow">YOUR LEARNING SPACE</p><h1>Make knowledge <span>count.</span></h1><p class="lead">Create assessments, challenge your understanding, and see how far you've come.</p></div><button class="button button-primary" data-action="go-create">＋ Create new quiz</button></div>
+          <div class="stats-grid">
+            <article class="stat-card"><div class="stat-icon lilac">▤</div><p>Available quizzes</p><strong id="statQuizzes">—</strong><span class="stat-foot">Ready for you to explore</span></article>
+            <article class="stat-card"><div class="stat-icon mint">✓</div><p>Quizzes completed</p><strong id="statAttempts">—</strong><span class="stat-foot">Your learning activity</span></article>
+            <article class="stat-card"><div class="stat-icon peach">↗</div><p>Average score</p><strong id="statAverage">—</strong><span class="stat-foot">Across your attempts</span></article>
+          </div>
+          <div class="section-heading"><div><p class="eyebrow">START LEARNING</p><h2>Recently added quizzes</h2></div><button class="text-button" data-action="go-browse">View all <span>→</span></button></div>
+          <div class="quiz-grid" id="homeQuizGrid"><div class="skeleton-card"></div><div class="skeleton-card"></div><div class="skeleton-card"></div></div>
+          <div class="bottom-banner"><div class="banner-symbol">✦</div><div><strong>Have something to teach?</strong><p>Turn what you know into a quick quiz for others to learn from.</p></div><button class="button button-light" data-action="go-create">Build a quiz <span>→</span></button></div>
+        </section>
+
+        <section class="view" id="view-browse">
+          <div class="page-heading"><div><p class="eyebrow">QUIZ LIBRARY</p><h1>Explore quizzes</h1><p class="lead">Find a topic, test your knowledge, and keep improving.</p></div></div>
+          <div class="filter-bar"><label class="search-box"><span>⌕</span><input id="quizSearch" type="search" placeholder="Search quizzes by title..."></label><span class="result-count" id="browseCount"></span></div>
+          <div class="quiz-grid" id="browseQuizGrid"></div>
+        </section>
+
+        <section class="view" id="view-create">
+          <div class="page-heading"><div><p class="eyebrow">QUIZ BUILDER</p><h1>Create a quiz</h1><p class="lead">Start with a title, then add your multiple-choice questions.</p></div></div>
+          <div class="builder-layout"><form id="quizForm" class="panel form-panel"><div class="panel-title"><span class="step-number">01</span><div><h2>Quiz details</h2><p>Give your assessment a clear identity.</p></div></div><label class="field-label" for="quizTitle">Quiz title <span>*</span></label><input class="field" id="quizTitle" maxlength="150" required placeholder="e.g. Python Fundamentals"><label class="field-label" for="quizDescription">Description</label><textarea class="field" id="quizDescription" rows="4" placeholder="What will learners test their knowledge on?"></textarea><button class="button button-primary full-width" type="submit" id="createQuizButton">Create quiz & continue <span>→</span></button><p class="form-hint" id="creatorHint">Sign in to create and save a quiz.</p></form>
+            <div class="panel question-panel" id="questionBuilder"><div class="panel-title"><span class="step-number">02</span><div><h2>Add questions</h2><p>Each question needs at least two answer options.</p></div></div><div id="questionBuilderContent" class="builder-empty"><div class="empty-icon">＋</div><strong>Your questions will appear here</strong><p>Create the quiz details first to unlock the question builder.</p></div></div></div>
+        </section>
+
+        <section class="view" id="view-history"><div class="page-heading"><div><p class="eyebrow">YOUR PROGRESS</p><h1>My results</h1><p class="lead">Review your previous quiz attempts and scores.</p></div></div><div id="historyContent" class="panel history-panel"></div></section>
+
+        <section class="view" id="view-auth"><div class="auth-layout"><div class="auth-intro"><span class="auth-mark">Q</span><p class="eyebrow">WELCOME TO QUIZLY</p><h1>Curiosity is a<br><span>superpower.</span></h1><p>Sign in to create quizzes, test your knowledge, and keep your learning journey in one place.</p><div class="auth-mini"><span>✓</span> Simple assessments. Meaningful progress.</div></div><div class="panel auth-panel"><div class="auth-tabs"><button class="auth-tab active" data-auth="login">Sign in</button><button class="auth-tab" data-auth="register">Create account</button></div><div id="authFormArea"></div></div></div></section>
+
+        <section class="view" id="view-quiz"><div id="quizTakeContent"></div></section>
+        <section class="view" id="view-result"><div id="resultContent"></div></section>
+      </div>
+      <footer class="footer"><span>Quizly <span class="brand-dot">.</span> Built for curious minds.</span><span>HTML · CSS · JavaScript · FastAPI · MySQL</span></footer>
+    </main>
+  </div>
+  <script src="app.js"></script>
+</body>
+</html>
