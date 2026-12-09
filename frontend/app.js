@@ -1,7 +1,7 @@
 "use strict";
 
 // The frontend is served by FastAPI, so a relative API URL works for the final integration.
-const API_BASE = "";
+const API_BASE = "http://127.0.0.1:8000";
 const $ = (selector) => document.querySelector(selector);
 const state = {
   user: readSavedUser(), quizzes: [], attempts: [], activeQuiz: null,
